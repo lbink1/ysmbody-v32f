@@ -126,8 +126,7 @@ public class YsmBodyMod {
     public static final DeferredItem<DispelCharmItem> DISPEL_CHARM =
             ITEMS.register("dispel_charm", () -> new DispelCharmItem(new Item.Properties().stacksTo(16)));
 
-    public static final DeferredItem<DeferredSpawnEggItem> HOLLOW_BODY_SPAWN_EGG =
-            ITEMS.register("hollow_body_spawn_egg", () -> new DeferredSpawnEggItem(HOLLOW_BODY_ENTITY, 0x2B1B3D, 0xE573B8, new Item.Properties()));
+
 
     public static final DeferredHolder<EntityType<?>, EntityType<BodyEntity>> BODY_ENTITY =
             ENTITIES.register("body_entity", () -> EntityType.Builder.<BodyEntity>of(BodyEntity::new, MobCategory.MISC)
@@ -141,6 +140,9 @@ public class YsmBodyMod {
                     .sized(0.6F, 1.8F)
                     .clientTrackingRange(24)
                     .build("hollow_body"));
+
+    public static final DeferredItem<DeferredSpawnEggItem> HOLLOW_BODY_SPAWN_EGG =
+            ITEMS.register("hollow_body_spawn_egg", () -> new DeferredSpawnEggItem(HOLLOW_BODY_ENTITY, 0x2B1B3D, 0xE573B8, new Item.Properties()));
 
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<PlayerBodyAttachment>> PLAYER_BODY =
             ATTACHMENTS.register("player_body", () -> AttachmentType.serializable(PlayerBodyAttachment::new).copyOnDeath().build());
